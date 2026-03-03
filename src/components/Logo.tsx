@@ -47,7 +47,7 @@ export default function Logo({ className = "" }: { className?: string }) {
           Revenue Diagnostic
         </span>
         <span className="text-xs text-zinc-500 font-medium tracking-wide">
-          FIND WHERE REVENUE LEAKS
+          UNLOCK REVENUE GROWTH
         </span>
       </div>
     </div>

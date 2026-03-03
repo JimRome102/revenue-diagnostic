@@ -49,13 +49,13 @@ export default function Home() {
             {/* Headline */}
             <div className="text-center space-y-4">
               <h1 className="text-5xl font-bold text-zinc-900 leading-tight">
-                Find where your
+                Unlock your biggest
                 <span className="block bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
-                  revenue leaks
+                  revenue opportunities
                 </span>
               </h1>
               <p className="text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed">
-                Get a strategic diagnostic of your product's funnel, friction points, and monetization risks.
+                Get a strategic analysis of your funnel with high-leverage experiments to accelerate growth.
               </p>
             </div>
 
@@ -77,23 +77,23 @@ export default function Home() {
               <ul className="space-y-3 text-violet-900">
                 <li className="flex items-start gap-3">
                   <span className="text-violet-600 font-bold">→</span>
-                  <span>Step-by-step user journey from entry to revenue</span>
+                  <span>Complete user journey map from discovery to revenue</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-violet-600 font-bold">→</span>
-                  <span>3 critical friction points suppressing conversion</span>
+                  <span>Top 3 opportunities to improve conversion rates</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-violet-600 font-bold">→</span>
-                  <span>High-leverage experiments with measurable metrics</span>
+                  <span>High-impact experiments to accelerate growth</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-violet-600 font-bold">→</span>
-                  <span>Monetization risk analysis with recommendations</span>
+                  <span>Revenue optimization recommendations you can implement today</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-violet-600 font-bold">→</span>
-                  <span>Strategic focus: what to fix first and why</span>
+                  <span>Strategic priority: the highest-leverage action to take first</span>
                 </li>
               </ul>
             </div>
