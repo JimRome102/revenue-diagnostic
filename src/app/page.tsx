@@ -1,65 +1,97 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import ProductForm from '@/components/ProductForm';
+import DiagnosticDisplay from '@/components/DiagnosticDisplay';
+import Logo from '@/components/Logo';
+import { analyzeFunnel } from '@/lib/analyzer';
+import { ProductInput, DiagnosticResult } from '@/types/diagnostic';
 
 export default function Home() {
+  const [result, setResult] = useState<DiagnosticResult | null>(null);
+
+  const handleSubmit = (data: ProductInput) => {
+    const diagnosticResult = analyzeFunnel(data);
+    setResult(diagnosticResult);
+  };
+
+  const handleReset = () => {
+    setResult(null);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/30 to-indigo-50">
+      {/* Background decoration */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-violet-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+      </div>
+
+      <div className="relative max-w-4xl mx-auto px-6 py-12">
+        {!result ? (
+          <div className="space-y-10">
+            {/* Logo */}
+            <div className="flex justify-center pt-8">
+              <Logo />
+            </div>
+
+            {/* Headline */}
+            <div className="text-center space-y-4">
+              <h1 className="text-5xl font-bold text-zinc-900 leading-tight">
+                Find where your
+                <span className="block bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
+                  revenue leaks
+                </span>
+              </h1>
+              <p className="text-xl text-zinc-600 max-w-2xl mx-auto leading-relaxed">
+                Get a strategic diagnostic of your product's funnel, friction points, and monetization risks.
+              </p>
+            </div>
+
+            {/* Form */}
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl border border-white/20 p-8 md:p-10">
+              <ProductForm onSubmit={handleSubmit} />
+            </div>
+
+            {/* What you'll get */}
+            <div className="bg-gradient-to-br from-violet-50 to-indigo-50 border-2 border-violet-200/50 rounded-2xl p-8 shadow-lg">
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="font-bold text-violet-900 text-lg">What you'll get</h3>
+              </div>
+              <ul className="space-y-3 text-violet-900">
+                <li className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">→</span>
+                  <span>Step-by-step user journey from entry to revenue</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">→</span>
+                  <span>3 critical friction points suppressing conversion</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">→</span>
+                  <span>High-leverage experiments with measurable metrics</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">→</span>
+                  <span>Monetization risk analysis with recommendations</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-violet-600 font-bold">→</span>
+                  <span>Strategic focus: what to fix first and why</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <DiagnosticDisplay result={result} onReset={handleReset} />
+        )}
+      </div>
     </div>
   );
 }
