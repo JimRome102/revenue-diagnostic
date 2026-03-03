@@ -1,6 +1,5 @@
 export interface ProductInput {
   websiteUrl: string;
-  targetUser: string;
   coreUserAction: string;
   revenueEvent: string;
 }

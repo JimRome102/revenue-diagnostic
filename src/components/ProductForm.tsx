@@ -10,7 +10,6 @@ interface ProductFormProps {
 export default function ProductForm({ onSubmit }: ProductFormProps) {
   const [formData, setFormData] = useState<ProductInput>({
     websiteUrl: '',
-    targetUser: '',
     coreUserAction: '',
     revenueEvent: '',
   });
@@ -36,21 +35,6 @@ export default function ProductForm({ onSubmit }: ProductFormProps) {
           placeholder="e.g., airbnb.com, shopify.com, stripe.com"
           className="w-full px-4 py-3 rounded-lg border border-zinc-300 focus:ring-2 focus:ring-violet-500 focus:border-transparent outline-none transition-all"
         />
-      </div>
-
-      <div>
-        <label htmlFor="targetUser" className="block text-sm font-medium text-zinc-900 mb-2">
-          Target User
-        </label>
-        <input
-          type="text"
-          id="targetUser"
-          value={formData.targetUser}
-          onChange={(e) => setFormData({ ...formData, targetUser: e.target.value })}
-          placeholder="e.g., busy professionals, small business owners, freelancers"
-          className="w-full px-4 py-3 rounded-lg border border-zinc-300 focus:ring-2 focus:ring-violet-500 focus:border-transparent outline-none transition-all"
-        />
-        <p className="mt-1.5 text-sm text-zinc-600">Who is this product for?</p>
       </div>
 
       <div>

@@ -11,7 +11,7 @@ function extractProductName(url: string): string {
 }
 
 export function analyzeFunnel(input: ProductInput): DiagnosticResult {
-  const { websiteUrl, targetUser, coreUserAction, revenueEvent } = input;
+  const { websiteUrl, coreUserAction, revenueEvent } = input;
   const productName = extractProductName(websiteUrl);
 
   // 1. Funnel Hypothesis
@@ -19,7 +19,7 @@ export function analyzeFunnel(input: ProductInput): DiagnosticResult {
     {
       step: 1,
       action: 'Discovery',
-      description: `${targetUser} discovers ${productName} through search, referral, or marketing`,
+      description: `Users discover ${productName} through search, referral, or marketing`,
     },
     {
       step: 2,
@@ -48,7 +48,7 @@ export function analyzeFunnel(input: ProductInput): DiagnosticResult {
     {
       title: 'Value Clarity Gap',
       stage: 'Land & Orient',
-      risk: `${targetUser} may not immediately understand why ${productName} is relevant to them or how it differs from alternatives. If the headline/hero section doesn't speak directly to their pain point, they bounce.`,
+      risk: `Users may not immediately understand why ${productName} is relevant to them or how it differs from alternatives. If the headline/hero section doesn't speak directly to their pain point, they bounce.`,
       impact: 'High' as const,
     },
     {
@@ -69,7 +69,7 @@ export function analyzeFunnel(input: ProductInput): DiagnosticResult {
   const experiments = [
     {
       title: 'Value Prop Clarity Test',
-      change: `Rewrite hero section to lead with the specific outcome ${targetUser} cares about. Test 2-3 variants focused on pain point vs. solution vs. social proof.`,
+      change: `Rewrite hero section to lead with the specific outcome users care about. Test 2-3 variants focused on pain point vs. solution vs. social proof.`,
       hypothesis: 'Clearer value prop will reduce bounce rate and increase progression to explore phase.',
       metric: 'Time on page, scroll depth, click-through to core action',
       priority: 'High' as const,
@@ -94,7 +94,7 @@ export function analyzeFunnel(input: ProductInput): DiagnosticResult {
   const monetizationRisks = [
     {
       category: 'Trust & Credibility',
-      risk: `If ${targetUser} doesn't see signals of trustworthiness (reviews, credentials, transparency), they won't commit to ${revenueEvent}.`,
+      risk: `If users don't see signals of trustworthiness (reviews, credentials, transparency), they won't commit to ${revenueEvent}.`,
       recommendation: 'Add social proof, security badges, refund policy, or testimonials near revenue decision point.',
     },
     {
