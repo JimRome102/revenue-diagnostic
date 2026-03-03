@@ -76,7 +76,7 @@ export default function ProductForm({ onSubmit }: ProductFormProps) {
         disabled={!isValid}
         className="w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold hover:from-violet-700 hover:to-indigo-700 disabled:from-zinc-300 disabled:to-zinc-300 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl disabled:shadow-none"
       >
-        Generate Diagnostic →
+        Generate Report →
       </button>
     </form>
   );

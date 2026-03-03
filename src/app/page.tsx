@@ -3,16 +3,24 @@
 import { useState } from 'react';
 import ProductForm from '@/components/ProductForm';
 import DiagnosticDisplay from '@/components/DiagnosticDisplay';
+import LoadingInterstitial from '@/components/LoadingInterstitial';
 import Logo from '@/components/Logo';
 import { analyzeFunnel } from '@/lib/analyzer';
 import { ProductInput, DiagnosticResult } from '@/types/diagnostic';
 
 export default function Home() {
   const [result, setResult] = useState<DiagnosticResult | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (data: ProductInput) => {
-    const diagnosticResult = analyzeFunnel(data);
-    setResult(diagnosticResult);
+    setIsLoading(true);
+
+    // Simulate analysis time for better UX
+    setTimeout(() => {
+      const diagnosticResult = analyzeFunnel(data);
+      setResult(diagnosticResult);
+      setIsLoading(false);
+    }, 2000);
   };
 
   const handleReset = () => {
@@ -29,7 +37,9 @@ export default function Home() {
       </div>
 
       <div className="relative max-w-4xl mx-auto px-6 py-12">
-        {!result ? (
+        {isLoading ? (
+          <LoadingInterstitial />
+        ) : !result ? (
           <div className="space-y-10">
             {/* Logo */}
             <div className="flex justify-center pt-8">
